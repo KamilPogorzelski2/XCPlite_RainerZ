@@ -333,7 +333,7 @@ target_compile_definitions(freertos_config INTERFACE projCOVERAGE_TEST=0)
 When `_FREE_RTOS` is defined **without** `FREE_RTOS_POSIX_SIM`, the socket functions in
 `platform.c` use the lwip socket API.  
 Replace them with other implementeations if required.  
-The required interface is documented in `src/platform.h` (search for `SOCKET_HANDLE`).
+The required interface is documented in `src/socket.h` (search for `SOCKET_HANDLE`).
 
 
 ### Step 4 — Implement the clock (bare-metal)
