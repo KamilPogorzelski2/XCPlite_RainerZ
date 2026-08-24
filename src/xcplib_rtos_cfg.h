@@ -78,7 +78,10 @@
 
 //-------------------------------------------------------------------------------
 // XCP server
-#undef OPTION_ENABLE_TCP // TCP support stubs not implemented yet for FreeRTOS
+#undef OPTION_ENABLE_TCP      // TCP support stubs not implemented yet for FreeRTOS
+#undef OPTION_ENABLE_UDP      // UDP support by the stack
+#define OPTION_ENABLE_UDP_RAW // RAW UDP support via a hand-crafted UDP/IP layer over a raw Ethernet HAL
+
 #undef OPTION_MTU
 #define OPTION_MTU 1504                    // Standard Ethernet MTU: 1504 - 32 = 1472 bytes max UDP payload (%8 aligned)
 #undef OPTION_SERVER_FORCEFULL_TERMINATION // FreeRTOS uses vTaskDelete(NULL) to end tasks — no forceful termination
@@ -91,7 +94,7 @@
 // Calibration segments are detected in XcpInit by their static descriptors and allocated from the calibration memory bump allocator
 // #undef OPTION_CAL_SEGMENTS
 
-// Calibration segments max count and total memory size for the calibration memory bump allocator 
+// Calibration segments max count and total memory size for the calibration memory bump allocator
 // (each segment needs 3 copies of its data)
 #undef OPTION_CAL_SEGMENT_COUNT
 #define OPTION_CAL_SEGMENT_COUNT 8
